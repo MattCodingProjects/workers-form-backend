@@ -1,4 +1,4 @@
-# Form Submit
+# Workers Form Backend
 
 A self-hosted form backend on Cloudflare Workers, in the style of Web3Forms. Static websites point an HTML form at it; it stores every submission in D1, emails the site owner, filters spam, and optionally forwards leads to a downstream CRM. Each site owner manages their forms and submissions in a private dashboard.
 

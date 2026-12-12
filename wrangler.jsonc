@@ -1,0 +1,22 @@
+{
+  "name": "form-submit",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "CRM_ACCESS_KEY": "replace-with-your-crm-access-key",
+    "PARTNER_ACCESS_KEY": "replace-with-your-partner-access-key",
+    "BOOKING_ACCESS_KEYS": "replace-with-comma-separated-booking-keys"
+  },
+  "assets": {
+    "directory": "./public"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "form-submit",
+      "database_id": "replace-with-your-d1-database-id",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

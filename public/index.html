@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form Submit</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>📬 Form Submit</h1>
+    <div id="user-area" hidden>
+      <span id="user-name"></span>
+      <button id="logout-btn" class="btn btn-ghost">Log out</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- Login view -->
+    <section id="view-login" hidden>
+      <form id="login-form" class="card narrow">
+        <h2>Log in</h2>
+        <label>Email
+          <input type="email" id="login-email" required autocomplete="username">
+        </label>
+        <label>Password
+          <input type="password" id="login-password" required autocomplete="current-password">
+        </label>
+        <p id="login-error" class="error" hidden></p>
+        <button type="submit" class="btn btn-primary">Log in</button>
+      </form>
+    </section>
+
+    <!-- Forms list view -->
+    <section id="view-forms" hidden>
+      <div class="row-between">
+        <h2>Your forms</h2>
+        <button id="new-form-btn" class="btn btn-primary">+ New form</button>
+      </div>
+      <form id="create-form" class="card" hidden>
+        <h3>Create a form</h3>
+        <label>Form name
+          <input type="text" id="form-name" required placeholder="Contact form">
+        </label>
+        <label>Send notifications to
+          <input type="email" id="form-notify" required placeholder="you@business.com">
+        </label>
+        <div class="row-gap">
+          <button type="submit" class="btn btn-primary">Create</button>
+          <button type="button" id="create-cancel" class="btn btn-ghost">Cancel</button>
+        </div>
+      </form>
+      <div id="forms-list"></div>
+    </section>
+
+    <!-- Form detail view -->
+    <section id="view-detail" hidden>
+      <button id="back-btn" class="btn btn-ghost">← All forms</button>
+      <div class="row-between">
+        <h2 id="detail-title"></h2>
+        <div class="row-gap">
+          <a id="csv-link" class="btn btn-ghost" download>Export CSV</a>
+          <button id="delete-form-btn" class="btn btn-danger">Delete form</button>
+        </div>
+      </div>
+      <details class="card">
+        <summary>How to use this form (copy-paste snippet)</summary>
+        <pre id="snippet"></pre>
+        <button id="copy-snippet" class="btn btn-ghost">Copy snippet</button>
+      </details>
+      <div class="row-between tabs">
+        <button id="tab-inbox" class="btn btn-ghost tab active">Inbox</button>
+        <button id="tab-spam" class="btn btn-ghost tab">Spam <span id="spam-count"></span></button>
+      </div>
+      <p id="spam-help" class="meta" hidden>
+        These were caught by the spam filter and were not emailed or forwarded. Nothing here is deleted automatically. If one is a real person, click "Not spam" and it moves back to the inbox.
+      </p>
+      <div id="submissions-list"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
